@@ -4,6 +4,7 @@
 #include "../include/commands.h"
 #include "../include/fat32.h"
 #include "../include/lexer.h"
+#include "../include/open_files.h"
 
 /* Prompt looks like "fat32.img/>" at the root and "fat32.img/BLUE/>" inside BLUE. */
 static void print_prompt(const Fat32Image *img)
@@ -37,6 +38,7 @@ static void shell_loop(Fat32Image *img)
 int main(int argc, char *argv[])
 {
     Fat32Image img;
+    open_files_init();
 
     if (argc != 2) {
         printf("Usage: %s [FAT32 ISO]\n", argv[0]);

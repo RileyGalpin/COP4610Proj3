@@ -3,38 +3,38 @@
 [Description]
 
 ## Group Members
-- **John Doe**: jd19@fsu.edu
-- **Jane Smith**: js19@fsu.edu
-- **Alex Brown**: ab19@fsu.edu
+- **John Simson**: jrs22bf@fsu.edu
+- **Riley Galpin**: rg22bf@fsu.edu
+- **Taylor Vaughn**: tmv22a@fsu.edu
 ## Division of Labor
 
 ### Part 1: Mounting the Image
 - **Responsibilities**: [Description]
-- **Assigned to**: John Doe
+- **Assigned to**: Riley Galpin
 
 ### Part 2: Navigation
 - **Responsibilities**: [Description]
-- **Assigned to**: Jane Smith
+- **Assigned to**: Riley Galpin
 
 ### Part 3: Create
 - **Responsibilities**: [Description]
-- **Assigned to**: Alex Brown
+- **Assigned to**: Taylor Vaughn
 
 ### Part 4: Read
 - **Responsibilities**: [Description]
-- **Assigned to**: Alex Brown, Jane Smith
+- **Assigned to**: Taylor Vaughn
 
 ### Part 5: Update
 - **Responsibilities**: [Description]
-- **Assigned to**: Alex Brown, Jane Smith
+- **Assigned to**: John Simson
 
 ### Part 6: Delete
 - **Responsibilities**: [Description]
-- **Assigned to**: Jane Smith
+- **Assigned to**: John Simson
 
 ### Extra Credit
 - **Responsibilities**: [Description]
-- **Assigned to**: Alex Brown
+- **Assigned to**: n/a
 
 ## File Listing
 ```

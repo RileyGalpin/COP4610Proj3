@@ -26,4 +26,15 @@ int cmd_exit(Fat32Image *img, tokenlist *args);
 int cmd_cd(Fat32Image *img, tokenlist *args);
 int cmd_ls(Fat32Image *img, tokenlist *args);
 
+/* Part 3: create */
+int cmd_mkdir(Fat32Image *img, tokenlist *args);
+int cmd_creat(Fat32Image *img, tokenlist *args);
+
+/* Part 4: open and read */
+int cmd_open(Fat32Image *img, tokenlist *args);
+int cmd_close(Fat32Image *img, tokenlist *args);
+int cmd_lsof(Fat32Image *img, tokenlist *args);
+int cmd_lseek(Fat32Image *img, tokenlist *args);
+int cmd_read(Fat32Image *img, tokenlist *args);
+
 #endif

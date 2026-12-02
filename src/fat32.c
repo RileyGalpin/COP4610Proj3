@@ -175,3 +175,87 @@ bool fat32_is_end_of_chain(uint32_t fat_value)
 {
     return fat_value >= FAT_EOC_MIN;
 }
+
+
+int fat32_write(Fat32Image *img, uint64_t offset, const void *buf, size_t len)
+{
+    if (offset > img->image_size || len > img->image_size - offset) {
+        printf("Error: write is past the end of the image\n");
+        return -1;
+    }
+
+    if (offset > LONG_MAX ||
+        fseek(img->fp, (long)offset, SEEK_SET) != 0 ||
+        fwrite(buf, 1, len, img->fp) != len ||
+        fflush(img->fp) != 0) {
+        printf("Error: failed to write image at offset %llu\n",
+               (unsigned long long)offset);
+        return -1;
+    }
+
+    return 0;
+}
+
+int fat32_write_fat_entry(Fat32Image *img, uint32_t cluster, uint32_t value)
+{
+    uint8_t raw[4];
+    uint32_t old_value;
+    uint32_t new_value;
+    uint64_t fat_size;
+    uint64_t offset;
+    uint32_t i;
+
+    if (!fat32_valid_cluster(img, cluster)) {
+        printf("Error: cluster %u is outside the data region\n", cluster);
+        return -1;
+    }
+
+    fat_size = (uint64_t)img->fat_size_sectors * img->bytes_per_sector;
+    value &= FAT_ENTRY_MASK;
+
+    for (i = 0; i < img->num_fats; i++) {
+        offset = img->fat_offset + (uint64_t)i * fat_size +
+                 (uint64_t)cluster * 4;
+
+        if (fat32_read(img, offset, raw, sizeof(raw)) != 0)
+            return -1;
+
+        old_value = (uint32_t)raw[0] |
+                    ((uint32_t)raw[1] << 8) |
+                    ((uint32_t)raw[2] << 16) |
+                    ((uint32_t)raw[3] << 24);
+
+        /* Preserve the reserved upper four bits. */
+        new_value = (old_value & ~FAT_ENTRY_MASK) | value;
+
+        raw[0] = (uint8_t)new_value;
+        raw[1] = (uint8_t)(new_value >> 8);
+        raw[2] = (uint8_t)(new_value >> 16);
+        raw[3] = (uint8_t)(new_value >> 24);
+
+        if (fat32_write(img, offset, raw, sizeof(raw)) != 0)
+            return -1;
+    }
+
+    return 0;
+}
+
+int fat32_find_free_cluster(Fat32Image *img, uint32_t *cluster)
+{
+    uint32_t current;
+    uint32_t value;
+
+    for (current = 2; current <= img->count_of_clusters + 1; current++) {
+        if (fat32_read_fat_entry(img, current, &value) != 0)
+            return -1;
+
+        if (value == 0) {
+            *cluster = current;
+            return 0;
+        }
+    }
+
+    printf("Error: no free clusters available\n");
+    return -1;
+}
+
