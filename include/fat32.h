@@ -104,4 +104,13 @@ int fat32_read_fat_entry(const Fat32Image *img, uint32_t cluster, uint32_t *valu
 /* True if a FAT entry value marks the end of a cluster chain. */
 bool fat32_is_end_of_chain(uint32_t fat_value);
 
+/* Writes data to the FAT32 image. */
+int fat32_write(Fat32Image *img, uint64_t offset, const void *buf, size_t len);
+
+/* Updates a cluster's FAT entry in every FAT copy. */
+int fat32_write_fat_entry(Fat32Image *img, uint32_t cluster, uint32_t value);
+
+/* Finds an unused cluster in the data region. */
+int fat32_find_free_cluster(Fat32Image *img, uint32_t *cluster);
+
 #endif

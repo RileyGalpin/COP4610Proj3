@@ -17,6 +17,8 @@ static const Command command_table[] = {
     { "exit", cmd_exit, 0, 0, "exit" },
     { "cd",   cmd_cd,   1, 1, "cd [DIRNAME]" },
     { "ls",   cmd_ls,   0, 0, "ls" },
+    { "mkdir", cmd_mkdir, 1, 1, "mkdir [DIRNAME]" },
+    { "creat", cmd_creat, 1, 1, "creat [FILENAME]" },
 };
 
 int run_command(Fat32Image *img, tokenlist *tokens)
