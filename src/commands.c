@@ -19,6 +19,11 @@ static const Command command_table[] = {
     { "ls",   cmd_ls,   0, 0, "ls" },
     { "mkdir", cmd_mkdir, 1, 1, "mkdir [DIRNAME]" },
     { "creat", cmd_creat, 1, 1, "creat [FILENAME]" },
+    { "open", cmd_open, 2, 2, "open [FILENAME] [FLAGS]" },
+    { "close", cmd_close, 1, 1, "close [FILENAME]" },
+    { "lsof", cmd_lsof, 0, 0, "lsof" },
+    { "lseek", cmd_lseek, 2, 2, "lseek [FILENAME] [OFFSET]" },
+    { "read", cmd_read, 2, 2, "read [FILENAME] [SIZE]" },
 };
 
 int run_command(Fat32Image *img, tokenlist *tokens)
