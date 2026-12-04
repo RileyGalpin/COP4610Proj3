@@ -4,3 +4,8 @@ core
 core.*
 *.swp
 *~
+
+bin/
+obj/
+*.o
+*.a
