@@ -1,4 +1,5 @@
 #include "lexer.h"
+#include <ctype.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -63,16 +64,43 @@ void add_token(tokenlist *tokens, char *item) {
 }
 
 tokenlist *get_tokens(char *input) {
-	char *buf = (char *)malloc(strlen(input) + 1);
-	strcpy(buf, input);
 	tokenlist *tokens = new_tokenlist();
-	char *tok = strtok(buf, " \t");
-	while (tok != NULL)
-	{
-		add_token(tokens, tok);
-		tok = strtok(NULL, " \t");
+	size_t i = 0;
+
+	/* Quotes group spaces into one argument and remain for the command to validate. # AI ASSISTED */
+	while (input[i] != '\0') {
+		size_t start;
+		size_t length;
+		size_t j;
+		int in_quotes = 0;
+		char *token;
+
+		while (isspace((unsigned char)input[i]))
+			i++;
+		if (input[i] == '\0')
+			break;
+
+		start = i;
+		while (input[i] != '\0') {
+			if (input[i] == '"')
+				in_quotes = !in_quotes;
+			else if (!in_quotes && isspace((unsigned char)input[i]))
+				break;
+			i++;
+		}
+
+		length = i - start;
+		token = malloc(length + 1);
+		if (token == NULL) {
+			free_tokens(tokens);
+			return NULL;
+		}
+		for (j = 0; j < length; j++)
+			token[j] = input[start + j];
+		token[length] = '\0';
+		add_token(tokens, token);
+		free(token);
 	}
-	free(buf);
 	return tokens;
 }
 

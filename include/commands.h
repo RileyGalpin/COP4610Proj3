@@ -37,4 +37,12 @@ int cmd_lsof(Fat32Image *img, tokenlist *args);
 int cmd_lseek(Fat32Image *img, tokenlist *args);
 int cmd_read(Fat32Image *img, tokenlist *args);
 
+/* Part 5: update */
+int cmd_write(Fat32Image *img, tokenlist *args);
+int cmd_mv(Fat32Image *img, tokenlist *args);
+
+/* Part 6: delete */
+int cmd_rm(Fat32Image *img, tokenlist *args);
+int cmd_rmdir(Fat32Image *img, tokenlist *args);
+
 #endif

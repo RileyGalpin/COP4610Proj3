@@ -24,6 +24,10 @@ static const Command command_table[] = {
     { "lsof", cmd_lsof, 0, 0, "lsof" },
     { "lseek", cmd_lseek, 2, 2, "lseek [FILENAME] [OFFSET]" },
     { "read", cmd_read, 2, 2, "read [FILENAME] [SIZE]" },
+    { "write", cmd_write, 2, 2, "write [FILENAME] [\"STRING\"]" },
+    { "mv", cmd_mv, 2, 2, "mv [FILENAME/DIRNAME] [NEW_FILENAME/DIRECTORY]" },
+    { "rm", cmd_rm, 1, 1, "rm [FILENAME]" },
+    { "rmdir", cmd_rmdir, 1, 1, "rmdir [DIRNAME]" },
 };
 
 int run_command(Fat32Image *img, tokenlist *tokens)
