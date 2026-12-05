@@ -1,6 +1,8 @@
 # FAT32 File System Utility
 
-A C implementation of a shell-like utility for mounting and manipulating a FAT32 file system image. The program reads the FAT32 boot sector and FAT/directory structures, maintains the current directory and open-file state, and supports navigating and modifying the image.
+A C implementation of a shell-like utility for mounting and manipulating a FAT32 file system 
+image. The program reads the FAT32 boot sector and FAT/directory structures, maintains the 
+current directory and open-file state, and supports navigating and modifying the image.
 
 ## Group Members
 - **John Simson**: jrs22bf@fsu.edu

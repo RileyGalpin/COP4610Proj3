@@ -36,7 +36,8 @@ static int encode_short_name(const char *name, uint8_t out[11])
     return 0;
 }
 
-static int path_equal_ignore_case(const char *left, const char *right) // simple AI-wrirtten utility to compare two paths ignoring case
+static int path_equal_ignore_case(const char *left, const char *right) 
+// simple AI-wrirtten utility to compare two paths ignoring case
 {
     while (*left != '\0' && *right != '\0') {
         if (toupper((unsigned char)*left) != toupper((unsigned char)*right))
