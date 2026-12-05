@@ -7,7 +7,7 @@
 #include <stdlib.h>
 #include <string.h>
 
-/* FAT short names are stored upper-case and space-padded in 8.3 format. */
+/* FAT short names are stored upper-case and space-padded in 8.3 format. - AI Written utility*/
 static int encode_short_name(const char *name, uint8_t out[11])
 {
     const char *dot = strchr(name, '.');
@@ -36,7 +36,7 @@ static int encode_short_name(const char *name, uint8_t out[11])
     return 0;
 }
 
-static int path_equal_ignore_case(const char *left, const char *right)
+static int path_equal_ignore_case(const char *left, const char *right) // simple AI-wrirtten utility to compare two paths ignoring case
 {
     while (*left != '\0' && *right != '\0') {
         if (toupper((unsigned char)*left) != toupper((unsigned char)*right))
@@ -129,6 +129,8 @@ static int collect_chain(Fat32Image *img, uint32_t first_cluster,
 
 static void release_new_clusters(Fat32Image *img, const uint32_t *clusters,
                                  size_t count)
+    // This function releases newly allocated clusters in case of an error during file write operations.
+    // releasing means marking them as free in the FAT table.
 {
     size_t i;
     for (i = 0; i < count; i++)
@@ -152,9 +154,14 @@ int cmd_write(Fat32Image *img, tokenlist *args)
     OpenFile *file;
     uint64_t entry_offset;
     uint64_t end_offset;
+
+
+
     uint64_t required_clusters;
     uint32_t *chain = NULL;
     size_t chain_count = 0;
+
+
     uint32_t *new_clusters = NULL;
     size_t new_count = 0;
     size_t i;
@@ -234,7 +241,8 @@ int cmd_write(Fat32Image *img, tokenlist *args)
             return CMD_CONTINUE;
         }
 
-        /* Preflight free space before changing the FAT, avoiding partial allocation. */
+        /* Preflight free space before changing the FAT, avoiding partial allocation. 
+         We need to ensure we have enough free clusters before modifying the FAT. */
         i = 0;
         for (current = 2; current <= img->count_of_clusters + 1 && i < new_count; current++) {
             uint32_t value;
@@ -354,6 +362,7 @@ int cmd_write(Fat32Image *img, tokenlist *args)
 
     file->first_cluster = chain[0];
     file->file_size = entry.DIR_FileSize;
+
     file->offset = end_offset;
     printf("Wrote %zu bytes to '%s'\n", text_len, filename);
 
@@ -433,7 +442,7 @@ static int find_directory_slot(Fat32Image *img, uint32_t dir_cluster,
     return 0;
 }
 
-static int open_file_is_within(const char *directory_path)
+static int open_file_is_within(const char *directory_path)  // AI-written utility function to check if any open file is within the specified directory path
 // This function checks if ANY open file is within the specified directory path.
 {
     size_t i;
@@ -468,6 +477,7 @@ int cmd_mv(Fat32Image *img, tokenlist *args)
     uint64_t source_offset;
     uint64_t destination_offset;
     uint32_t destination_cluster = img->cwd_cluster;
+
     char source_path[OPEN_FILE_PATH_LEN];
     char source_display[DIR_NAME_BUF];
     uint8_t new_short_name[11];

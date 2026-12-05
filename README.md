@@ -7,7 +7,7 @@ A C implementation of a shell-like utility for mounting and manipulating a FAT32
 - **Riley Galpin**: rg22bf@fsu.edu
 - **Taylor Vaughn**: tmv22a@fsu.edu
 
-## Division of Labor
+## Division of Labor (after)
 
 ### Part 1: Mounting the Image
 - **Responsibilities**: Mount FAT32 image files, parse file system metadata, maintain the shell prompt and image state, and safely unmount on exit.
@@ -30,7 +30,7 @@ A C implementation of a shell-like utility for mounting and manipulating a FAT32
 - **Assigned to**: John Simson
 
 ### Part 6: Delete
-- **Responsibilities**: Implement `rm` and `rmdir`.
+- **Responsibilities**: Implement `rm` and `rmdir`. Final Testing. Readme Polish.
 - **Assigned to**: John Simson
 
 
