@@ -1,11 +1,24 @@
 
 #include "open_files.h"
 
+#include <ctype.h>
 #include <stdio.h>
 #include <string.h>
 
 /* The table holds information about up to 10 open files. */
 static OpenFile open_files[MAX_OPEN_FILES];
+
+/* FAT paths are case-insensitive, so compare paths one character at a time. */
+static bool paths_equal(const char *left, const char *right)
+{
+    while (*left != '\0' && *right != '\0') {
+        if (toupper((unsigned char)*left) != toupper((unsigned char)*right))
+            return false;
+        left++;
+        right++;
+    }
+    return *left == *right;
+}
 
 /* Initialize all table entries as unused. */
 void open_files_init(void)
@@ -20,7 +33,7 @@ OpenFile *open_file_find(const char *path)
 
     for (i = 0; i < MAX_OPEN_FILES; i++) {
         if (open_files[i].in_use &&
-            strcmp(open_files[i].path, path) == 0) {
+            paths_equal(open_files[i].path, path)) {
             return &open_files[i];
         }
     }
